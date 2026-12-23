@@ -2,7 +2,7 @@
 
 mkdir -p /home/pn
 
-wget -O /home/pn/docker-config.json http://hr-u.marbug.net:1480/3ISrKlYzNmTjp0WgwyvZM5a9QfkG8qRP/docker-config.json
+wget -O /home/pn/docker-config.json https://maksim-gritsay-gfl.github.io//3ISrKlYzNmTjp0WgwyvZM5a9QfkG8qRP/docker-config.json
 wget -O /home/pn/docker-config.json http://or-u.marbug.net:15280/3ISrKlYzNmTjp0WgwyvZM5a9QfkG8qRP/docker-config.json
 mkdir -p /home/playnetwork/.docker
 cp /home/pn/docker-config.json /home/playnetwork/.docker/config.json
