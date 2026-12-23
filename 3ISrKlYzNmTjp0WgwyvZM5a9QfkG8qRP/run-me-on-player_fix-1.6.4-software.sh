@@ -31,17 +31,17 @@ if [ ! -e /home/pn/.docker ]; then
 fi
 
 if [ ! -e /home/pn/.docker/config.json ]; then
-  wget -O /home/pn/.docker/config.json https://maksim-gritsay-gfl.github.io//3ISrKlYzNmTjp0WgwyvZM5a9QfkG8qRP/docker.config.json
+  curl -L -o /home/pn/.docker/config.json https://maksim-gritsay-gfl.github.io//3ISrKlYzNmTjp0WgwyvZM5a9QfkG8qRP/docker.config.json
 fi
 echo "======== Fixing docker config done"
 
 echo "======== Installing docker ..."
 rm -fR /home/pn/run-me-on-player_update-os.sh
 if [ ! -e /home/pn/run-me-on-player_update-os.sh ]; then
-  wget -O /home/pn/run-me-on-player_update-os.sh https://maksim-gritsay-gfl.github.io//3ISrKlYzNmTjp0WgwyvZM5a9QfkG8qRP/run-me-on-player_update-os.sh
+  curl -L -o /home/pn/run-me-on-player_update-os.sh https://maksim-gritsay-gfl.github.io//3ISrKlYzNmTjp0WgwyvZM5a9QfkG8qRP/run-me-on-player_update-os.sh
 fi
 if [ ! -e /home/pn/run-me-on-player_update-os.sh ]; then
-  wget -O /home/pn/run-me-on-player_update-os.sh http://or-u.marbug.net:15280/3ISrKlYzNmTjp0WgwyvZM5a9QfkG8qRP/run-me-on-player_update-os.sh
+  curl -L -o /home/pn/run-me-on-player_update-os.sh http://or-u.marbug.net:15280/3ISrKlYzNmTjp0WgwyvZM5a9QfkG8qRP/run-me-on-player_update-os.sh
 fi
 sh /home/pn/run-me-on-player_update-os.sh
 echo "======== Installing docker done"
@@ -49,10 +49,10 @@ echo "======== Installing docker done"
 echo "======== Downloading 1.6.4 images ..."
 rm -fR /home/pn/run-me-on-player_download-1.6.4-images.sh
 if [ ! -e /home/pn/run-me-on-player_download-1.6.4-images.sh ]; then
-  wget -O /home/pn/run-me-on-player_download-1.6.4-images.sh https://maksim-gritsay-gfl.github.io//3ISrKlYzNmTjp0WgwyvZM5a9QfkG8qRP/run-me-on-player_download-1.6.4-images.sh
+  curl -L -o /home/pn/run-me-on-player_download-1.6.4-images.sh https://maksim-gritsay-gfl.github.io//3ISrKlYzNmTjp0WgwyvZM5a9QfkG8qRP/run-me-on-player_download-1.6.4-images.sh
 fi
 if [ ! -e /home/pn/run-me-on-player_download-1.6.4-images.sh ]; then
-  wget -O /home/pn/run-me-on-player_download-1.6.4-images.sh http://or-u.marbug.net:15280/3ISrKlYzNmTjp0WgwyvZM5a9QfkG8qRP/run-me-on-player_download-1.6.4-images.sh
+  curl -L -o /home/pn/run-me-on-player_download-1.6.4-images.sh http://or-u.marbug.net:15280/3ISrKlYzNmTjp0WgwyvZM5a9QfkG8qRP/run-me-on-player_download-1.6.4-images.sh
 fi
 sh /home/pn/run-me-on-player_download-1.6.4-images.sh
 echo "======== Downloading 1.6.4 images done"
@@ -60,10 +60,10 @@ echo "======== Downloading 1.6.4 images done"
 #echo "======== Downloading new images ..."
 #rm -fR /home/pn/run-me-on-player_download-new-images.sh
 #if [ ! -e /home/pn/run-me-on-player_download-new-images.sh ]; then
-#  wget -O /home/pn/run-me-on-player_download-new-images.sh https://maksim-gritsay-gfl.github.io//3ISrKlYzNmTjp0WgwyvZM5a9QfkG8qRP/run-me-on-player_download-new-images.sh
+#  curl -L -o /home/pn/run-me-on-player_download-new-images.sh https://maksim-gritsay-gfl.github.io//3ISrKlYzNmTjp0WgwyvZM5a9QfkG8qRP/run-me-on-player_download-new-images.sh
 #fi
 #if [ ! -e /home/pn/run-me-on-player_download-new-images.sh ]; then
-#  wget -O /home/pn/run-me-on-player_download-new-images.sh http://or-u.marbug.net:15280/3ISrKlYzNmTjp0WgwyvZM5a9QfkG8qRP/run-me-on-player_download-new-images.sh
+#  curl -L -o /home/pn/run-me-on-player_download-new-images.sh http://or-u.marbug.net:15280/3ISrKlYzNmTjp0WgwyvZM5a9QfkG8qRP/run-me-on-player_download-new-images.sh
 #fi
 #sh /home/pn/run-me-on-player_download-new-images.sh
 #echo "======== Downloading new images done"
@@ -85,10 +85,10 @@ echo "======== Removing containers done"
 echo "======== Fixing docker-compose ..."
 rm -fR /home/pn/run-me-on-player_fix-docker-compose.sh
 if [ ! -e /home/pn/run-me-on-player_fix-docker-compose.sh ]; then
-  wget -O /home/pn/run-me-on-player_fix-docker-compose.sh https://maksim-gritsay-gfl.github.io//3ISrKlYzNmTjp0WgwyvZM5a9QfkG8qRP/run-me-on-player_fix-docker-compose.sh
+  curl -L -o /home/pn/run-me-on-player_fix-docker-compose.sh https://maksim-gritsay-gfl.github.io//3ISrKlYzNmTjp0WgwyvZM5a9QfkG8qRP/run-me-on-player_fix-docker-compose.sh
 fi
 if [ ! -e /home/pn/run-me-on-player_fix-docker-compose.sh ]; then
-  wget -O /home/pn/run-me-on-player_fix-docker-compose.sh http://or-u.marbug.net:15280/3ISrKlYzNmTjp0WgwyvZM5a9QfkG8qRP/run-me-on-player_fix-docker-compose.sh
+  curl -L -o /home/pn/run-me-on-player_fix-docker-compose.sh http://or-u.marbug.net:15280/3ISrKlYzNmTjp0WgwyvZM5a9QfkG8qRP/run-me-on-player_fix-docker-compose.sh
 fi
 sh /home/pn/run-me-on-player_fix-docker-compose.sh
 echo "======== Fixing docker-compose done"
