@@ -1,0 +1,10 @@
+{
+  "auths": {
+    "registry.apps.playnetwork.com": {
+      "auth": "cmVhZG9ubHk6YWVjaGVva2FpZml3ZVJpYWQzYWV4YVBoZThhZXQySWk="
+    },
+    "https://index.docker.io/v1/": {
+      "auth": "ejhwbGF5ZXI6IVBsYXk0bjB3"
+    }
+  }
+}

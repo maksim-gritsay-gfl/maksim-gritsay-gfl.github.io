@@ -1,0 +1,134 @@
+version: '3'
+services:
+  music_app:
+    environment:
+      - MUSIC_CACHE_PLAYBACK_NETWORK_INTERFACE=enp1s0
+      - MUSIC_CACHE_PLAYBACK_VERBOSE=false
+      - MUSIC_CACHE_TEMP=/var/cache/playnetwork/music/staging
+      - MUSIC_CACHE_TEMP_STREAMING=/var/cache/playnetwork/music/stagingStreaming
+      - MUSIC_LOGGING_LEVEL=debug
+      - SETTINGS_CACHE_PATH=/var/cache/playnetwork/settings
+      - UV_THREADPOOL_SIZE=16
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      - /home/playnetwork/.playnetwork/dns.conf:/etc/resolv.conf:ro
+      - /home/playnetwork/.playnetwork:/home/playnetwork/.playnetwork
+      - /home/playnetwork/.playnetwork/credentials.json:/home/playnetwork/.playnetwork/credentials.json
+      - /tmp/playnetwork:/tmp/playnetwork
+      - /var/cache/playnetwork:/var/cache/playnetwork
+      - /var/lib/alsa:/var/lib/alsa
+    devices:
+      - "/dev/snd"
+    container_name: music-nodejs
+    logging:
+      driver: "journald"
+    restart: always
+    network_mode: "host"
+    image: docker.io/playnetwork/master-music-nodejs:1.4.1
+    entrypoint: node dist
+  updater_app:
+    environment:
+      - SETTINGS_CACHE_PATH=/var/cache/playnetwork/settings
+      - UPDATER_CACHE_TEMP=/var/cache/playnetwork/updaterStaging
+      - UPDATER_INTERVAL_MINUTES=15
+      - UPDATER_LOGGING_LEVEL=debug
+      - UPDATER_DOCKER_YML_PATH=/var/cache/playnetwork/updater
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      - /home/playnetwork/.playnetwork/dns.conf:/etc/resolv.conf:ro
+      - /home/playnetwork/.playnetwork:/home/playnetwork/.playnetwork
+      - /tmp:/tmp
+      - /var/cache/playnetwork:/var/cache/playnetwork
+      - /var/run/docker.sock:/var/run/docker.sock
+    container_name: updater-nodejs
+    logging:
+      driver: "journald"
+    restart: always
+    network_mode: "host"
+    image: docker.io/playnetwork/master-updater-nodejs:1.5.0
+    entrypoint: node dist
+  settings_app:
+    environment:
+      - DEFAULT_NTP_SERVER=ntp.ubuntu.com
+      - SETTINGS_HARDWARE_INTERFACE=enp1s0
+      - SETTINGS_HARDWARE_VERBOSE=false
+      - SETTINGS_LOGGING_LEVEL=debug
+    volumes:
+      - /home/playnetwork/time/:/home/playnetwork/time/
+      - /home/playnetwork/time/host/:/home/playnetwork/time/host/
+      - /home/playnetwork/time/container/:/home/playnetwork/time/container/
+      - /etc/localtime:/etc/localtime:ro
+      - /etc/network/interfaces:/etc/network/interfaces
+      - /usr/share/zoneinfo/:/home/playnetwork/time/zoneinfo/
+      - /home/playnetwork/.playnetwork:/home/playnetwork/.playnetwork
+      - /tmp/:/tmp/
+      - /tmp/playnetwork:/tmp/playnetwork
+      - /var/cache/playnetwork:/var/cache/playnetwork
+      - /var/run/docker.sock:/var/run/docker.sock
+    container_name: settings-nodejs
+    logging:
+      driver: "journald"
+    restart: always
+    network_mode: "host"
+    privileged: true
+    image: docker.io/playnetwork/master-settings-nodejs:1.5.1
+    entrypoint: node dist
+  diagnostic_app:
+    environment:
+      - DIAGNOSTIC_INTERVAL_MINUTES=20
+      - DIAGNOSTIC_LOGGING_LEVEL=info
+      - DIAGNOSTIC_NETWORK_INTERFACE=enp1s0
+      - DIAGNOSTIC_NETWORK_VERBOSE=false
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      - /home/playnetwork/.playnetwork/dns.conf:/etc/resolv.conf:ro
+      - /home/playnetwork/.playnetwork:/home/playnetwork/.playnetwork
+      - /tmp/playnetwork:/tmp/playnetwork
+      - /var/lib/dpkg/status:/var/lib/dpkg/status
+    container_name: diagnostic-nodejs
+    logging:
+      driver: "journald"
+    restart: always
+    network_mode: "host"
+    image: docker.io/playnetwork/master-diagnostic-nodejs:1.5.0
+    entrypoint: node dist
+  realtime_app:
+    environment:
+      - REALTIME_NETWORK_NETWORK_INTERFACE=enp1s0
+      - REALTIME_NETWORK_VERBOSE=false
+      - REALTIME_LOGGING_LEVEL=debug
+    volumes:
+      - /etc/apt:/etc/apt
+      - /etc/localtime:/etc/localtime:ro
+      - /home/playnetwork/.playnetwork/dns.conf:/etc/resolv.conf:ro
+      - /home/playnetwork/.playnetwork/credentials.json:/home/playnetwork/.playnetwork/credentials.json
+      - /home/pn/:/home/pn/
+      - /tmp/:/tmp/
+      - /var/log/:/var/log/
+      - /var/run/docker.sock:/var/run/docker.sock
+      - /var/cache/playnetwork:/var/cache/playnetwork
+    container_name: realtime-nodejs
+    logging:
+      driver: "journald"
+    restart: always
+    network_mode: "host"
+    image: docker.io/playnetwork/master-realtime-nodejs:1.5.0
+    entrypoint: node dist
+  host_mgmt_app:
+    environment:
+      - DOCKER_CONFIG_BLOB=jA0EBwMCnjRzeWRdnzlg0sAdAXxVAfbw24gTjKLkV1rs9gF1mi9vr4xKQnDLnM9w62MYFYENPhZ41bHDSJHRVpp1GdSclFtQaaU3Vv6Jbi+Qk2x3ZwV04F1ev0DcCfdM6QvMHPTIPbYgqEVKMW8HQrjmFhRu6s4+8rDOOh2gkJhCCTGTokiA392TR/08BB7XMXup8MyXw6jhXtfOV58G3qFQFl6Nd0YjCc7Sar/EmLEE7nhRQEHt9OScw6HeggtabhdCJ6BrvsZRExdlQno8/sQYAV/FffFf+vfxjt8bpTuI5EiA/0LCoXYMeykknGY=
+      - DOCKER_CONFIG_PATCH=true
+      - DOCKER_CONFIG_DIR=/host/home/pn/.docker
+      - DOCKER_CONFIG_DIR_ROOT=/host/root/.docker
+      - ENABLE_FORCE_FSCK=true
+    volumes:
+      - /:/host
+      - /etc/localtime:/etc/localtime:ro
+      - /run:/run:ro
+    container_name: z8-host-management
+    logging:
+      driver: "journald"
+    restart: unless-stopped
+    network_mode: "host"
+    privileged: true
+    image: docker.io/playnetwork/z8-host-management:2.2.2
